@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore; // Pour Include si besoin
 using UserApp.Data;
 using UserApp.Models;
 using UserApp.Services.Interfaces;
@@ -12,13 +11,13 @@ namespace UserApp.Services.Implementations
         private readonly SignInManager<User> _signInManager;
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly AppDbContext _context; // Ajout du contexte EF
+        private readonly AppDbContext _context;
 
         public AccountService(
             SignInManager<User> signInManager,
             UserManager<User> userManager,
             RoleManager<IdentityRole> roleManager,
-            AppDbContext context) // Injection du DbContext
+            AppDbContext context)
         {
             _signInManager = signInManager;
             _userManager = userManager;
@@ -34,7 +33,6 @@ namespace UserApp.Services.Implementations
                 NormalizedUserName = model.Email.ToUpper(),
                 Email = model.Email,
                 NormalizedEmail = model.Email.ToUpper(),
-                // Suppression de NomDuClub ici, car on crée un Club séparé
             };
 
             var result = await _userManager.CreateAsync(user, model.Password);
@@ -48,7 +46,6 @@ namespace UserApp.Services.Implementations
 
             await _userManager.AddToRoleAsync(user, model.Role);
 
-            // ** Création du Club uniquement si l'utilisateur est Organisateur **
             if (model.Role == "Organisateur" && !string.IsNullOrEmpty(model.NomDuClub))
             {
                 var club = new Club
@@ -56,7 +53,6 @@ namespace UserApp.Services.Implementations
                     Nom = model.NomDuClub,
                     UserId = user.Id,
                     CreatedAt = DateTime.UtcNow,
-                    // Tu peux ajouter d'autres propriétés selon besoin
                 };
 
                 _context.Clubs.Add(club);
@@ -79,6 +75,7 @@ namespace UserApp.Services.Implementations
             return await _userManager.FindByNameAsync(email);
         }
 
+        // Changement via email (reset/admin) : supprime et ajoute un nouveau mot de passe
         public async Task<bool> ChangePasswordAsync(ChangePasswordViewModel model)
         {
             var user = await _userManager.FindByNameAsync(model.Email);
@@ -88,6 +85,13 @@ namespace UserApp.Services.Implementations
             if (!result.Succeeded) return false;
 
             result = await _userManager.AddPasswordAsync(user, model.NewPassword);
+            return result.Succeeded;
+        }
+
+        // Changement par utilisateur connecté (avec ancien mot de passe)
+        public async Task<bool> ChangePasswordAsync(User user, string currentPassword, string newPassword)
+        {
+            var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
             return result.Succeeded;
         }
 

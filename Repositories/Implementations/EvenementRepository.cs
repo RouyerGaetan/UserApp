@@ -20,7 +20,6 @@ namespace UserApp.Repositories
 
         public async Task<Evenement?> GetByIdAsync(int id)
         {
-            // Ici on peut garder une version simple sans Include
             return await _context.Evenements
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == id);
@@ -44,8 +43,16 @@ namespace UserApp.Repositories
                 .OrderBy(e => e.Date)
                 .ToListAsync();
         }
+        public async Task<IEnumerable<Evenement>> GetEvenementsByClubIdAsync(int clubId)
+        {
+            return await _context.Evenements
+                .AsNoTracking()
+                .Where(e => e.ClubId == clubId)
+                .OrderBy(e => e.Date)
+                .ToListAsync();
+        }
 
-        public async Task<IEnumerable<Evenement>> GetFilteredAsync(string? searchTerm, string? sport, string? ville, decimal? prixMax, DateTime? date, string? filtreDate, int page, int pageSize, bool disponibleSeulement)
+        public async Task<IEnumerable<Evenement>> GetFilteredAsync(string? searchTerm, string? sport, string? city, decimal? maxPrice, DateTime? date, string? dateFilter, int page, int pageSize, bool onlyAvailable)
         {
             var query = _context.Evenements
                 .AsNoTracking()
@@ -56,7 +63,7 @@ namespace UserApp.Repositories
             if (!string.IsNullOrEmpty(searchTerm))
             {
                 var loweredSearch = searchTerm.ToLower();
-                query = query.Where(e => e.Titre.ToLower().Contains(loweredSearch));
+                query = query.Where(e => e.Title.ToLower().Contains(loweredSearch));
             }
 
             if (!string.IsNullOrEmpty(sport))
@@ -65,23 +72,23 @@ namespace UserApp.Repositories
                 query = query.Where(e => e.Sport.ToLower() == loweredSport);
             }
 
-            if (!string.IsNullOrEmpty(ville))
+            if (!string.IsNullOrEmpty(city))
             {
-                var loweredVille = ville.ToLower();
-                query = query.Where(e => e.Ville.ToLower() == loweredVille);
+                var loweredCity = city.ToLower();
+                query = query.Where(e => e.City.ToLower() == loweredCity);
             }
 
-            if (prixMax.HasValue)
-                query = query.Where(e => e.Prix <= prixMax);
+            if (maxPrice.HasValue)
+                query = query.Where(e => e.Price <= maxPrice);
 
             if (date.HasValue)
                 query = query.Where(e => e.Date.Date == date.Value.Date);
 
-            if (filtreDate == "avenir")
+            if (dateFilter == "avenir")
                 query = query.Where(e => e.Date > DateTime.Now);
-            else if (filtreDate == "passe")
+            else if (dateFilter == "passe")
                 query = query.Where(e => e.Date < DateTime.Now);
-            if (disponibleSeulement)
+            if (onlyAvailable)
                 query = query.Where(e => e.AvailableSeats > 0);
 
             return await query
@@ -90,16 +97,7 @@ namespace UserApp.Repositories
                 .Take(pageSize)
                 .ToListAsync();
         }
-        public async Task<IEnumerable<Evenement>> GetEvenementsByClubIdAsync(int clubId)
-        {
-            return await _context.Evenements
-                .AsNoTracking()
-                .Where(e => e.ClubId == clubId)
-                .OrderBy(e => e.Date)
-                .ToListAsync();
-        }
-
-        public async Task<int> GetCountFilteredAsync(string? searchTerm, string? sport, string? ville, decimal? prixMax, DateTime? date, string? filtreDate, bool disponibleSeulement)
+        public async Task<int> GetCountFilteredAsync(string? searchTerm, string? sport, string? city, decimal? maxPrice, DateTime? date, string? dateFilter, bool disponibleSeulement)
         {
             var query = _context.Evenements
                 .AsNoTracking()
@@ -108,7 +106,7 @@ namespace UserApp.Repositories
             if (!string.IsNullOrEmpty(searchTerm))
             {
                 var loweredSearch = searchTerm.ToLower();
-                query = query.Where(e => e.Titre.ToLower().Contains(loweredSearch));
+                query = query.Where(e => e.Title.ToLower().Contains(loweredSearch));
             }
 
             if (!string.IsNullOrEmpty(sport))
@@ -117,21 +115,21 @@ namespace UserApp.Repositories
                 query = query.Where(e => e.Sport.ToLower() == loweredSport);
             }
 
-            if (!string.IsNullOrEmpty(ville))
+            if (!string.IsNullOrEmpty(city))
             {
-                var loweredVille = ville.ToLower();
-                query = query.Where(e => e.Ville.ToLower() == loweredVille);
+                var loweredVille = city.ToLower();
+                query = query.Where(e => e.City.ToLower() == loweredVille);
             }
 
-            if (prixMax.HasValue)
-                query = query.Where(e => e.Prix <= prixMax);
+            if (maxPrice.HasValue)
+                query = query.Where(e => e.Price <= maxPrice);
 
             if (date.HasValue)
                 query = query.Where(e => e.Date.Date == date.Value.Date);
 
-            if (filtreDate == "avenir")
+            if (dateFilter == "avenir")
                 query = query.Where(e => e.Date > DateTime.Now);
-            else if (filtreDate == "passe")
+            else if (dateFilter == "passe")
                 query = query.Where(e => e.Date < DateTime.Now);
 
             if (disponibleSeulement)
@@ -160,7 +158,6 @@ namespace UserApp.Repositories
 
         public async Task<bool> IsOwnerAsync(int evenementId, string userId)
         {
-            // Vérifie si le userId correspond au UserId du Club organisateur de l'événement
             return await _context.Evenements
                 .AsNoTracking()
                 .Include(e => e.Club)

@@ -21,7 +21,7 @@ namespace UserApp.Services
             return await _evenementRepository.GetByIdAsync(id);
         }
 
-        // Méthode ajoutée pour récupérer un événement avec son club
+
         public async Task<Evenement?> GetEvenementByIdWithClubAsync(int id)
         {
             return await _evenementRepository.GetByIdWithClubAsync(id);
@@ -37,14 +37,14 @@ namespace UserApp.Services
         }
 
         public async Task<PagedResult<Evenement>> GetEvenementsWithFilterAsync(
-            string? searchTerm, string? sport, string? ville, decimal? prixMax, DateTime? date,
-            string? filtreDate, int page, int pageSize, bool disponibleSeulement = false)
+            string? searchTerm, string? sport, string? city, decimal? maxPrice, DateTime? date,
+            string? dateFilter, int page, int pageSize, bool onlyAvailable = false)
         {
             var items = await _evenementRepository.GetFilteredAsync(
-                searchTerm, sport, ville, prixMax, date, filtreDate, page, pageSize, disponibleSeulement);
+                searchTerm, sport, city, maxPrice, date, dateFilter, page, pageSize, onlyAvailable);
 
             var totalCount = await _evenementRepository.GetCountFilteredAsync(
-                searchTerm, sport, ville, prixMax, date, filtreDate, disponibleSeulement);
+                searchTerm, sport, city, maxPrice, date, dateFilter, onlyAvailable);
 
             return new PagedResult<Evenement>
             {
@@ -81,12 +81,12 @@ namespace UserApp.Services
                 return OperationResult.Fail("TotalSeats", "Le nombre total de places ne peut pas être inférieur au nombre de places déjà réservées.");
             }
 
-            existingEvent.Titre = updatedEvent.Titre;
+            existingEvent.Title = updatedEvent.Title;
             existingEvent.Description = updatedEvent.Description;
-            existingEvent.Ville = updatedEvent.Ville;
+            existingEvent.City = updatedEvent.City;
             existingEvent.Date = updatedEvent.Date;
             existingEvent.Sport = updatedEvent.Sport;
-            existingEvent.Prix = updatedEvent.Prix;
+            existingEvent.Price = updatedEvent.Price;
             existingEvent.ImageUrl = updatedEvent.ImageUrl;
             existingEvent.TotalSeats = updatedEvent.TotalSeats;
             existingEvent.AvailableSeats = availableSeats;

@@ -11,10 +11,10 @@ namespace UserApp.Repositories.Interfaces
         Task<Evenement?> GetByIdWithClubAsync(int id);
 
         Task<IEnumerable<Evenement>> GetAllAsync();
-        Task<IEnumerable<Evenement>> GetFilteredAsync(string? searchTerm, string? sport, string? ville, decimal? prixMax, DateTime? date, string? filtreDate, int page, int pageSize, bool disponibleSeulement);
+        Task<IEnumerable<Evenement>> GetFilteredAsync(string? searchTerm, string? sport, string? city, decimal? maxPrice, DateTime? date, string? dateFilter, int page, int pageSize, bool onlyAvailable);
         Task<IEnumerable<Evenement>> GetEvenementsByClubIdAsync(int clubId);
 
-        Task<int> GetCountFilteredAsync(string? searchTerm, string? sport, string? ville, decimal? prixMax, DateTime? date, string? filtreDate, bool disponibleSeulement);
+        Task<int> GetCountFilteredAsync(string? searchTerm, string? sport, string? city, decimal? maxPrice, DateTime? date, string? dateFilter, bool onlyAvailable);
         Task AddAsync(Evenement evenement);
         Task UpdateAsync(Evenement evenement);
         Task DeleteAsync(Evenement evenement);

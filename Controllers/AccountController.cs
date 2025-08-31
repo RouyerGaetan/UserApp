@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using UserApp.Models;
 using UserApp.Services.Interfaces;  // <- Changement : utilisation du service via interface
 using UsersApp.ViewModels;
@@ -24,13 +25,12 @@ namespace UserApp.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // <- Changement : on délègue la connexion au service, plus de gestion directe des managers ici
             bool success = await _accountService.LoginUserAsync(model);
 
             if (success)
                 return RedirectToAction("Index", "Home");
 
-            ModelState.AddModelError(string.Empty, "Email or password is incorrect");
+            ModelState.AddModelError(string.Empty, "L'email ou le mot de passe est incorrect");
             return View(model);
         }
 
@@ -104,6 +104,36 @@ namespace UserApp.Controllers
                 return RedirectToAction("Login", "Account");
 
             ModelState.AddModelError("", "User not found or error changing password.");
+            return View(model);
+        }
+
+        [Authorize]
+        [HttpGet]
+        public IActionResult ChangePasswordConnected()
+        {
+            return View();
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePasswordConnected(ChangeOwnPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _accountService.GetUserByEmailAsync(User.Identity!.Name!);
+            if (user == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            bool success = await _accountService.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+
+            if (success)
+                return RedirectToAction("Index", "Home");
+
+            ModelState.AddModelError("", "Current password is incorrect or error changing password.");
             return View(model);
         }
 

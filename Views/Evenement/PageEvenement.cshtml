@@ -53,10 +53,10 @@
 					</select>
 
 					<label for="prix">Prix maximum : <span id="prixValue"></span></label>
-					<input type="range" name="prixMax" id="prix" class="form-range" min="0" max="100" step="5"
+					<input type="range" name="prixMax" id="prix" class="form-range" min="0" max="1000" step="1"
 						   value="@ViewData["prixMax"]" oninput="updatePrixValue(this.value)" />
 					<div class="d-flex justify-content-between">
-						<small>0€</small><small>100€+</small>
+						<small>0€</small><small>1000€</small>
 					</div>
 
 					<label for="date">Date</label>
@@ -101,7 +101,6 @@
 						var currentUserId = UserManager.GetUserId(User);
 					}
 
-					<!-- Zone modifiée : vérifie s'il y a des évènements -->
 					@if (Model.Any())
 					{
 						<div class="row g-4">
@@ -126,11 +125,11 @@
 										@await Html.PartialAsync("_EvenementImage", evenement.ImageUrl)
 
 										<div class="card-body">
-											<h5 class="card-title">@evenement.Titre</h5>
+											<h5 class="card-title">@evenement.Title</h5>
 											<p class="card-text">
 												<i class="bi bi-calendar-event"></i> @evenement.Date.ToString("dd MMM yyyy")<br />
-												<i class="bi bi-geo-alt"></i> @evenement.Ville<br />
-												<span class="badge bg-primary">À partir de @evenement.Prix €</span>
+												<i class="bi bi-geo-alt"></i> @evenement.City<br />
+												<span class="badge bg-primary">À partir de @evenement.Price €</span>
 											</p>
 
 											<p class="small text-muted mt-2">

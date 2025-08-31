@@ -1,4 +1,4 @@
-﻿public interface IVilleService
+﻿public interface ICityService
 {
     List<string> GetAllVilles();
 }

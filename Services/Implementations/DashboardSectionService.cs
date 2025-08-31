@@ -36,7 +36,7 @@ public class DashboardSectionService : IDashboardSectionService
         },
         ["parametres"] = new SectionDescriptor
         {
-            PartialViewPath = "~/Views/Home/Partials/Shared/_Parametres.cshtml",
+            PartialViewPath = "~/Views/Home/Partials/Shared/_Parameter.cshtml",
             AllowedRoles = new List<string> { "User", "Organisateur", "Admin" }
         },
 

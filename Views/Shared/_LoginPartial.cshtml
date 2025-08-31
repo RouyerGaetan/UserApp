@@ -25,17 +25,17 @@
             <!-- Bouton Logout -->
             <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                 @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-link nav-link text-white p-0">Logout</button>
+                <button type="submit" class="btn btn-link nav-link text-white p-0">Se déconnecter</button>
             </form>
         </li>
     }
     else
     {
         <li class="nav-item">
-            <a class="nav-link text-white" asp-controller="Account" asp-action="Login">Login</a>
+            <a class="nav-link text-white" asp-controller="Account" asp-action="Login">Se connecter</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-white" asp-controller="Account" asp-action="Register">Register</a>
+            <a class="nav-link text-white" asp-controller="Account" asp-action="Register">S'inscrire</a>   
         </li>
     }
 </ul>

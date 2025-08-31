@@ -1,0 +1,14 @@
+﻿@model UsersApp.ViewModels.ParameterViewModel
+
+<div class="parametres-section">
+
+    <h4>Sécurité</h4>
+    @Html.Partial("_ChangePasswordForm", Model.PasswordForm)
+
+    <h4>Préférences</h4>
+    @Html.Partial("_ThemePreference", Model.IsDarkThemeEnabled)
+
+    <h4>Suppression du compte</h4>
+    @Html.Partial("_DeleteAccountForm")
+
+</div>

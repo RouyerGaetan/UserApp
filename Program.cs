@@ -11,7 +11,6 @@ using UserApp.Services.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -27,14 +26,12 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.SignIn.RequireConfirmedAccount = false;
     options.SignIn.RequireConfirmedEmail = false;
     options.SignIn.RequireConfirmedPhoneNumber = false;
-
-
 })
-    .AddEntityFrameworkStores<AppDbContext>()
-    .AddDefaultTokenProviders();
+.AddEntityFrameworkStores<AppDbContext>()
+.AddDefaultTokenProviders();
 
 builder.Services.AddScoped<ISportService, SportService>();
-builder.Services.AddScoped<IVilleService, VilleService>();
+builder.Services.AddScoped<ICityService, CityService>();
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IEvenementRepository, EvenementRepository>();
 builder.Services.AddScoped<IEvenementService, EvenementService>();
@@ -50,15 +47,13 @@ builder.Services.AddScoped<INoteEvenementService, NoteEvenementService>();
 builder.Services.AddScoped<INoteEvenementRepository, NoteEvenementRepository>();
 
 
-var app = builder.Build();
+var app = builder.Build();  
 
 await SeedServices.SeedDatabase(app.Services);
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

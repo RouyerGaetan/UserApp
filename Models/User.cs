@@ -12,5 +12,8 @@ namespace UserApp.Models
 
         // MODIF : Remplacement de NomDuClub par une navigation vers Club
         public virtual Club Club { get; set; }
+
+        // Ajout de la propriété thème sombre
+        public bool IsDarkThemeEnabled { get; set; } = false;
     }
 }

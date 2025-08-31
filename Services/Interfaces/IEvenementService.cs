@@ -14,13 +14,13 @@ namespace UserApp.Services.Interfaces
         Task<PagedResult<Evenement>> GetEvenementsWithFilterAsync(
             string? searchTerm,
             string? sport,
-            string? ville,
-            decimal? prixMax,
+            string? city,
+            decimal? maxPrice,
             DateTime? date,
-            string? filtreDate,
+            string? dateFilter,
             int page,
             int pageSize,
-            bool disponibleSeulement = false);  // <-- ajouté
+            bool onlyAvailable = false);  // <-- ajouté
 
         Task<IEnumerable<Evenement>> GetEvenementsByClubIdAsync(int clubId);
 

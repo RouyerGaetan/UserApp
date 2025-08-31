@@ -1,0 +1,18 @@
+﻿@model bool
+
+<form id="themePreferenceForm">
+    <label>
+        <input type="checkbox" asp-for="@Model" />
+        Mode sombre activé
+    </label>
+    <button type="submit" class="btn btn-secondary btn-sm">Enregistrer</button>
+</form>
+
+@section Scripts {
+    <script>
+        $('#themePreferenceForm').submit(function (e) {
+            e.preventDefault();
+            // envoyer en ajax la préférence au serveur...
+        });
+    </script>
+}

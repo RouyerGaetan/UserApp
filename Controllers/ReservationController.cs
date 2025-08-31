@@ -29,7 +29,6 @@ namespace UserApp.Controllers
 
             var user = await _userManager.GetUserAsync(User);
 
-            // Récupération des réservations existantes pour afficher ou rediriger
             var existingReservations = await _reservationService.GetUserReservationsAsync(user.Id);
 
             int totalSeatsReserved = 0;
@@ -41,7 +40,6 @@ namespace UserApp.Controllers
 
             if (totalSeatsReserved >= 2)
             {
-                // Déjà atteint la limite, on redirige vers la page détail de l'événement
                 return RedirectToAction("Detail", "Evenement", new { id = evenementId });
             }
 

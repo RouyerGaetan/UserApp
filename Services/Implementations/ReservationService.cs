@@ -117,7 +117,7 @@ public class ReservationService : IReservationService
 
         return reservations
             .Where(r => r.Evenement != null)
-            .GroupBy(r => r.Evenement.Titre)
+            .GroupBy(r => r.Evenement.Title)
             .ToDictionary(g => g.Key ?? "Sans titre", g => g.ToList());
     }
 

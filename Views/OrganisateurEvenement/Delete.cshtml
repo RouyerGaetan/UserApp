@@ -9,7 +9,7 @@
     <h2>Supprimer l'événement</h2>
 
     <div class="alert alert-danger">
-        Es-tu sûr de vouloir supprimer l’événement : <strong>@Model.Titre</strong> ?
+        Es-tu sûr de vouloir supprimer l’événement : <strong>@Model.Title</strong> ?
     </div>
 
     <dl class="row">
@@ -17,10 +17,10 @@
         <dd class="col-sm-9">@Model.Date.ToString("dd MMM yyyy")</dd>
 
         <dt class="col-sm-3">Ville</dt>
-        <dd class="col-sm-9">@Model.Ville</dd>
+        <dd class="col-sm-9">@Model.City</dd>
 
         <dt class="col-sm-3">Prix</dt>
-        <dd class="col-sm-9">@Model.Prix €</dd>
+        <dd class="col-sm-9">@Model.Price €</dd>
     </dl>
 
     <form asp-action="DeleteConfirmed" method="post">

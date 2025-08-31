@@ -11,7 +11,7 @@ namespace UserApp.Models
 
         [Required(ErrorMessage = "Le titre est obligatoire.")]
         [StringLength(100, ErrorMessage = "Le titre ne peut pas dépasser 100 caractères.")]
-        public string? Titre { get; set; }
+        public string? Title { get; set; }
 
         [Required(ErrorMessage = "La description est obligatoire.")]
         [StringLength(1000, ErrorMessage = "La description ne peut pas dépasser 1000 caractères.")]
@@ -19,7 +19,7 @@ namespace UserApp.Models
 
         [Required(ErrorMessage = "La ville est obligatoire.")]
         [StringLength(100, ErrorMessage = "La ville ne peut pas dépasser 100 caractères.")]
-        public string? Ville { get; set; }
+        public string? City { get; set; }
 
         [Required(ErrorMessage = "Le sport est obligatoire.")]
         public string? Sport { get; set; }
@@ -29,7 +29,7 @@ namespace UserApp.Models
 
         [Range(0, 99999999.99, ErrorMessage = "Le prix doit être positif et inférieur à 100 millions.")]
         [Precision(10, 2)]
-        public decimal Prix { get; set; }
+        public decimal Price { get; set; }
 
         [Url(ErrorMessage = "L'URL de l'image n'est pas valide.")]
         public string? ImageUrl { get; set; }

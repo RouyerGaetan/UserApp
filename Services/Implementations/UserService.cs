@@ -14,7 +14,10 @@ namespace UserApp.Services
         {
             _userRepository = userRepository;
         }
-
+        public async Task<User?> GetByIdAsync(string userId)
+        {
+            return await _userRepository.GetByIdAsync(userId);
+        }
         public async Task<User?> GetCurrentUserAsync(ClaimsPrincipal userPrincipal)
         {
             if (userPrincipal == null || !userPrincipal.Identity.IsAuthenticated)
@@ -27,9 +30,5 @@ namespace UserApp.Services
             return await _userRepository.GetByIdAsync(userId);
         }
 
-        public async Task<User?> GetByIdAsync(string userId)
-        {
-            return await _userRepository.GetByIdAsync(userId);
-        }
     }
 }

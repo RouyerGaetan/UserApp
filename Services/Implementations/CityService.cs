@@ -1,4 +1,4 @@
-﻿public class VilleService : IVilleService
+﻿public class CityService : ICityService
 {
     public List<String> GetAllVilles()
     {

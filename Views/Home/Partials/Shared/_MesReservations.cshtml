@@ -27,7 +27,7 @@ else
 						@if (r.Evenement != null)
 						{
 							<a href="@Url.Action("Detail", "Evenement", new { id = r.Evenement.Id })">
-								@r.Evenement.Titre
+								@r.Evenement.Title
 							</a>
 						}
 						else

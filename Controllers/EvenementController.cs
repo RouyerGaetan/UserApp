@@ -13,56 +13,17 @@ namespace UserApp.Controllers
         private readonly IEvenementService _evenementService;
         private readonly ILogger<EvenementController> _logger;
         private readonly ISportService _sportService;
-        private readonly IVilleService _villeService;
+        private readonly ICityService _cityService;
         public EvenementController(
             IEvenementService evenementService,
             ILogger<EvenementController> logger,
             ISportService sportService,
-            IVilleService villeService)
+            ICityService cityService)
         {
             _evenementService = evenementService;
             _logger = logger;
             _sportService = sportService;
-            _villeService = villeService;
-        }
-
-        private void ChargerFiltres()
-        {
-            ViewBag.Sports = _sportService.GetAllSports();
-            ViewBag.Villes = _villeService.GetAllVilles();
-        }
-
-        [AllowAnonymous]
-        [HttpGet]
-        public async Task<IActionResult> PageEvenement(
-            string? searchTerm,
-            string? sport,
-            string? ville,
-            decimal? prixMax,
-            DateTime? date,
-            string? filtreDate,
-            int page = 1,
-            int pageSize = 6,
-            bool disponibleSeulement = false)
-        {
-            var pagedResult = await _evenementService.GetEvenementsWithFilterAsync(
-                searchTerm, sport, ville, prixMax, date, filtreDate, page, pageSize, disponibleSeulement);
-
-            int totalPages = (int)Math.Ceiling((double)pagedResult.TotalCount / pageSize);
-
-            ViewData["searchTerm"] = searchTerm;
-            ViewData["sport"] = sport;
-            ViewData["ville"] = ville;
-            ViewData["prixMax"] = prixMax;
-            ViewData["date"] = date?.ToString("yyyy-MM-dd");
-            ViewData["filtreDate"] = filtreDate;
-            ViewData["TotalPages"] = totalPages;
-            ViewData["CurrentPage"] = page;
-            ViewData["disponibleSeulement"] = disponibleSeulement;
-
-            ChargerFiltres();
-
-            return View(pagedResult.Items);
+            _cityService = cityService;
         }
 
         [AllowAnonymous]
@@ -77,6 +38,45 @@ namespace UserApp.Controllers
             }
 
             return View(evenement);
+        }
+
+        private void ChargerFiltres()
+        {
+            ViewBag.Sports = _sportService.GetAllSports();
+            ViewBag.Villes = _cityService.GetAllVilles();
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> PageEvenement(
+            string? searchTerm,
+            string? sport,
+            string? city,
+            decimal? maxPrice,
+            DateTime? date,
+            string? dateFilter,
+            int page = 1,
+            int pageSize = 6,
+            bool onlyAvailable = false)
+        {
+            var pagedResult = await _evenementService.GetEvenementsWithFilterAsync(
+                searchTerm, sport, city, maxPrice, date, dateFilter, page, pageSize, onlyAvailable);
+
+            int totalPages = (int)Math.Ceiling((double)pagedResult.TotalCount / pageSize);
+
+            ViewData["searchTerm"] = searchTerm;
+            ViewData["sport"] = sport;
+            ViewData["city"] = city;
+            ViewData["maxPrice"] = maxPrice;
+            ViewData["date"] = date?.ToString("yyyy-MM-dd");
+            ViewData["dateFilter"] = dateFilter;
+            ViewData["TotalPages"] = totalPages;
+            ViewData["CurrentPage"] = page;
+            ViewData["onlyAvailable"] = onlyAvailable;
+
+            ChargerFiltres();
+
+            return View(pagedResult.Items);
         }
     }
 }
